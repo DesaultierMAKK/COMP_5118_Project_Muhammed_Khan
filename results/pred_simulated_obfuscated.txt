@@ -1,0 +1,1034 @@
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT DISTINCT country FROM singer WHERE age  >  20
+SELECT DISTINCT country FROM singer WHERE age  >  20
+SELECT * FROM wrong_prediction
+SELECT country ,  count(*) FROM singer GROUP BY country
+SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer)
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT name ,  capacity FROM stadium ORDER BY average DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT country FROM singer WHERE age  >  40 INTERSECT SELECT country FROM singer WHERE age  <  30
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+select t2.concert_name ,  t2.theme ,  count(*) from singer_in_concert as t1 join concert as t2 on t1.concert_id  =  t2.concert_id group by t2.concert_id
+SELECT * FROM wrong_prediction
+SELECT T2.name ,  count(*) FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id  =  T2.singer_id GROUP BY T2.singer_id
+SELECT T2.name FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id  =  T2.singer_id JOIN concert AS T3 ON T1.concert_id  =  T3.concert_id WHERE T3.year  =  2014
+SELECT * FROM wrong_prediction
+SELECT name ,  country FROM singer WHERE song_name LIKE '%Hey%'
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+select count(*) from concert where stadium_id = (select stadium_id from stadium order by capacity desc limit 1)
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM pets WHERE weight  >  10
+SELECT * FROM wrong_prediction
+SELECT weight FROM pets ORDER BY pet_age LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.age  >  20
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T2.petid  =  T3.petid WHERE T1.sex  =  'F' AND T3.pettype  =  'dog'
+SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T2.petid  =  T3.petid WHERE T1.sex  =  'F' AND T3.pettype  =  'dog'
+SELECT count(DISTINCT pettype) FROM pets
+SELECT count(DISTINCT pettype) FROM pets
+SELECT * FROM wrong_prediction
+SELECT DISTINCT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat' OR T3.pettype  =  'dog'
+select t1.fname from student as t1 join has_pet as t2 on t1.stuid  =  t2.stuid join pets as t3 on t3.petid  =  t2.petid where t3.pettype  =  'cat' intersect select t1.fname from student as t1 join has_pet as t2 on t1.stuid  =  t2.stuid join pets as t3 on t3.petid  =  t2.petid where t3.pettype  =  'dog'
+SELECT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat' INTERSECT SELECT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog'
+SELECT major ,  age FROM student WHERE stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')
+SELECT * FROM wrong_prediction
+SELECT stuid FROM student EXCEPT SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat'
+SELECT stuid FROM student EXCEPT SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat'
+SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog' AND T1.stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')
+SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog' AND T1.stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')
+SELECT pettype ,  weight FROM pets ORDER BY pet_age LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT petid ,  weight FROM pets WHERE pet_age  >  1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T2.petid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.Lname  =  'Smith'
+SELECT * FROM wrong_prediction
+SELECT count(*) ,  T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid GROUP BY T1.stuid
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.fname ,  T1.sex FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid GROUP BY T1.stuid HAVING count(*)  >  1
+SELECT T1.lname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pet_age  =  3 AND T3.pettype  =  'cat'
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+select avg(age) from student where stuid not in (select stuid from has_pet)
+SELECT count(*) FROM CONTINENTS;
+SELECT count(*) FROM CONTINENTS;
+SELECT T1.ContId ,  T1.Continent ,  count(*) FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId  =  T2.Continent GROUP BY T1.ContId;
+SELECT T1.ContId ,  T1.Continent ,  count(*) FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId  =  T2.Continent GROUP BY T1.ContId;
+SELECT count(*) FROM COUNTRIES;
+SELECT count(*) FROM COUNTRIES;
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id WHERE T2.Weight  <  (SELECT avg(Weight) FROM CARS_DATA)
+SELECT * FROM wrong_prediction
+SELECT DISTINCT T1.Maker FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker JOIN CAR_NAMES AS T3 ON T2.model  =  T3.model JOIN CARS_DATA AS T4 ON T3.MakeId  =  T4.id WHERE T4.year  =  '1970';
+SELECT * FROM wrong_prediction
+SELECT T2.Make ,  T1.Year FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T1.Year  =  (SELECT min(YEAR) FROM CARS_DATA);
+SELECT T2.Make ,  T1.Year FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T1.Year  =  (SELECT min(YEAR) FROM CARS_DATA);
+SELECT DISTINCT T1.model FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.model  =  T2.model JOIN CARS_DATA AS T3 ON T2.MakeId  =  T3.id WHERE T3.year  >  1980;
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.Continent ,  count(*) FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId  =  T2.continent JOIN car_makers AS T3 ON T2.CountryId  =  T3.Country GROUP BY T1.Continent;
+SELECT T2.CountryName FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country  =  T2.CountryId GROUP BY T1.Country ORDER BY Count(*) DESC LIMIT 1;
+SELECT T2.CountryName FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country  =  T2.CountryId GROUP BY T1.Country ORDER BY Count(*) DESC LIMIT 1;
+select count(*) ,  t2.fullname from model_list as t1 join car_makers as t2 on t1.maker  =  t2.id group by t2.id;
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country  =  T2.CountryId WHERE T2.CountryName  =  'france';
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM MODEL_LIST AS T1 JOIN CAR_MAKERS AS T2 ON T1.Maker  =  T2.Id JOIN COUNTRIES AS T3 ON T2.Country  =  T3.CountryId WHERE T3.CountryName  =  'usa';
+SELECT avg(mpg) FROM CARS_DATA WHERE Cylinders  =  4;
+SELECT * FROM wrong_prediction
+select min(weight) from cars_data where cylinders  =  8 and year  =  1974
+select min(weight) from cars_data where cylinders  =  8 and year  =  1974
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM CARS_DATA WHERE horsepower  >  150;
+SELECT * FROM wrong_prediction
+SELECT avg(Weight) ,  YEAR FROM CARS_DATA GROUP BY YEAR;
+SELECT avg(Weight) ,  YEAR FROM CARS_DATA GROUP BY YEAR;
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T2.horsepower ,  T1.Make FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id WHERE T2.cylinders  =  3 ORDER BY T2.horsepower DESC LIMIT 1;
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+select avg(horsepower) from cars_data where year  <  1980;
+SELECT * FROM wrong_prediction
+SELECT avg(T2.edispl) FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id WHERE T1.Model  =  'volvo';
+SELECT * FROM wrong_prediction
+SELECT max(Accelerate) ,  Cylinders FROM CARS_DATA GROUP BY Cylinders;
+SELECT * FROM wrong_prediction
+SELECT Model FROM CAR_NAMES GROUP BY Model ORDER BY count(*) DESC LIMIT 1;
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM CARS_DATA WHERE Cylinders  >  4;
+SELECT count(*) FROM CARS_DATA WHERE YEAR  =  1980;
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker WHERE T1.FullName  =  'American Motor Company';
+SELECT count(*) FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker WHERE T1.FullName  =  'American Motor Company';
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT DISTINCT T2.Model FROM CAR_NAMES AS T1 JOIN MODEL_LIST AS T2 ON T1.Model  =  T2.Model JOIN CAR_MAKERS AS T3 ON T2.Maker  =  T3.Id JOIN CARS_DATA AS T4 ON T1.MakeId  =  T4.Id WHERE T3.FullName  =  'General Motors' OR T4.weight  >  3500;
+SELECT * FROM wrong_prediction
+select distinct year from cars_data where weight between 3000 and 4000;
+select distinct year from cars_data where weight between 3000 and 4000;
+SELECT T1.horsepower FROM CARS_DATA AS T1 ORDER BY T1.accelerate DESC LIMIT 1;
+SELECT T1.horsepower FROM CARS_DATA AS T1 ORDER BY T1.accelerate DESC LIMIT 1;
+SELECT T1.cylinders FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T2.Model  =  'volvo' ORDER BY T1.accelerate ASC LIMIT 1;
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT COUNT(*) FROM CARS_DATA WHERE Accelerate  >  ( SELECT Accelerate FROM CARS_DATA ORDER BY Horsepower DESC LIMIT 1 );
+SELECT * FROM wrong_prediction
+select count(*) from countries as t1 join car_makers as t2 on t1.countryid  =  t2.country group by t1.countryid having count(*)  >  2
+SELECT * FROM wrong_prediction
+SELECT COUNT(*) FROM CARS_DATA WHERE Cylinders  >  6;
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T2.MakeId ,  T2.Make FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T1.Horsepower  >  (SELECT min(Horsepower) FROM CARS_DATA) AND T1.Cylinders  <=  3;
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT DISTINCT T1.model FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.Model  =  T2.Model JOIN CARS_DATA AS T3 ON T2.MakeId  =  T3.Id JOIN CAR_MAKERS AS T4 ON T1.Maker  =  T4.Id WHERE T3.weight  <  3500 AND T4.FullName != 'Ford Motor Company';
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.Id ,  T1.Maker FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker GROUP BY T1.Id HAVING count(*)  >=  2 INTERSECT SELECT T1.Id ,  T1.Maker FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker JOIN CAR_NAMES AS T3 ON T2.model  =  T3.model GROUP BY T1.Id HAVING count(*)  >  3;
+SELECT T1.countryId ,  T1.CountryName FROM Countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId  =  T2.Country GROUP BY T1.countryId HAVING count(*)  >  3 UNION SELECT T1.countryId ,  T1.CountryName FROM Countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId  =  T2.Country JOIN MODEL_LIST AS T3 ON T2.Id  =  T3.Maker WHERE T3.Model  =  'fiat';
+select t1.countryid ,  t1.countryname from countries as t1 join car_makers as t2 on t1.countryid  =  t2.country group by t1.countryid having count(*)  >  3 union select t1.countryid ,  t1.countryname from countries as t1 join car_makers as t2 on t1.countryid  =  t2.country join model_list as t3 on t2.id  =  t3.maker where t3.model  =  'fiat';
+SELECT Country FROM AIRLINES WHERE Airline  =  "JetBlue Airways"
+SELECT * FROM wrong_prediction
+SELECT Abbreviation FROM AIRLINES WHERE Airline  =  "JetBlue Airways"
+SELECT Abbreviation FROM AIRLINES WHERE Airline  =  "JetBlue Airways"
+SELECT Airline ,  Abbreviation FROM AIRLINES WHERE Country  =  "USA"
+SELECT * FROM wrong_prediction
+SELECT AirportCode ,  AirportName FROM AIRPORTS WHERE city  =  "Anthony"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Airline FROM AIRLINES WHERE Abbreviation  =  "UAL"
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM AIRLINES WHERE Country  =  "USA"
+SELECT * FROM wrong_prediction
+SELECT City ,  Country FROM AIRPORTS WHERE AirportName  =  "Alton"
+SELECT City ,  Country FROM AIRPORTS WHERE AirportName  =  "Alton"
+SELECT AirportName FROM AIRPORTS WHERE AirportCode  =  "AKO"
+SELECT * FROM wrong_prediction
+SELECT AirportName FROM AIRPORTS WHERE City = "Aberdeen"
+SELECT AirportName FROM AIRPORTS WHERE City = "Aberdeen"
+SELECT count(*) FROM FLIGHTS WHERE SourceAirport  =  "APG"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.SourceAirport  =  T2.AirportCode WHERE T2.City  =  "Aberdeen"
+SELECT count(*) FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.DestAirport  =  T2.AirportCode WHERE T2.City  =  "Aberdeen"
+SELECT count(*) FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.DestAirport  =  T2.AirportCode WHERE T2.City  =  "Aberdeen"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM FLIGHTS AS T1 JOIN AIRLINES AS T2 ON T1.Airline  =  T2.uid WHERE T2.Airline = "JetBlue Airways"
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T2.Airline  =  T1.uid WHERE T1.Airline  =  "United Airlines" AND T2.DestAirport  =  "ASY"
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T2.Airline  =  T1.uid WHERE T1.Airline  =  "United Airlines" AND T2.SourceAirport  =  "AHD"
+SELECT count(*) FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T2.Airline  =  T1.uid WHERE T1.Airline  =  "United Airlines" AND T2.SourceAirport  =  "AHD"
+SELECT count(*) FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.DestAirport  =  T2.AirportCode JOIN AIRLINES AS T3 ON T3.uid  =  T1.Airline WHERE T2.City  =  "Aberdeen" AND T3.Airline  =  "United Airlines"
+SELECT * FROM wrong_prediction
+SELECT T1.City FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.DestAirport GROUP BY T1.City ORDER BY count(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT T1.City FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.SourceAirport GROUP BY T1.City ORDER BY count(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.AirportCode FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.DestAirport OR T1.AirportCode  =  T2.SourceAirport GROUP BY T1.AirportCode ORDER BY count(*) LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline GROUP BY T1.Airline ORDER BY count(*) DESC LIMIT 1
+SELECT T1.Abbreviation ,  T1.Country FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline GROUP BY T1.Airline ORDER BY count(*) LIMIT 1
+SELECT T1.Abbreviation ,  T1.Country FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline GROUP BY T1.Airline ORDER BY count(*) LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.DestAirport  =  "AHD"
+SELECT * FROM wrong_prediction
+SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.SourceAirport  =  "APG" INTERSECT SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.SourceAirport  =  "CVO"
+SELECT * FROM wrong_prediction
+SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.SourceAirport  =  "CVO" EXCEPT SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.SourceAirport  =  "APG"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline GROUP BY T1.Airline HAVING count(*)  <  200
+SELECT T1.FlightNo FROM FLIGHTS AS T1 JOIN AIRLINES AS T2 ON T2.uid  =  T1.Airline WHERE T2.Airline  =  "United Airlines"
+SELECT T1.FlightNo FROM FLIGHTS AS T1 JOIN AIRLINES AS T2 ON T2.uid  =  T1.Airline WHERE T2.Airline  =  "United Airlines"
+SELECT FlightNo FROM FLIGHTS WHERE SourceAirport  =  "APG"
+SELECT FlightNo FROM FLIGHTS WHERE SourceAirport  =  "APG"
+SELECT FlightNo FROM FLIGHTS WHERE DestAirport  =  "APG"
+SELECT FlightNo FROM FLIGHTS WHERE DestAirport  =  "APG"
+SELECT T1.FlightNo FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.SourceAirport   =  T2.AirportCode WHERE T2.City  =  "Aberdeen"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.FlightNo FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.DestAirport   =  T2.AirportCode WHERE T2.City  =  "Aberdeen"
+SELECT count(*) FROM Flights AS T1 JOIN Airports AS T2 ON T1.DestAirport  =  T2.AirportCode WHERE T2.city  =  "Aberdeen" OR T2.city  =  "Abilene"
+SELECT count(*) FROM Flights AS T1 JOIN Airports AS T2 ON T1.DestAirport  =  T2.AirportCode WHERE T2.city  =  "Aberdeen" OR T2.city  =  "Abilene"
+SELECT * FROM wrong_prediction
+SELECT AirportName FROM Airports WHERE AirportCode NOT IN (SELECT SourceAirport FROM Flights UNION SELECT DestAirport FROM Flights)
+SELECT count(*) FROM employee
+SELECT * FROM wrong_prediction
+SELECT name FROM employee ORDER BY age
+SELECT name FROM employee ORDER BY age
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT city FROM employee WHERE age  <  30 GROUP BY city HAVING count(*)  >  1
+SELECT count(*) ,  LOCATION FROM shop GROUP BY LOCATION
+SELECT count(*) ,  LOCATION FROM shop GROUP BY LOCATION
+SELECT manager_name ,  district FROM shop ORDER BY number_products DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT min(Number_products) ,  max(Number_products) FROM shop
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT name FROM shop WHERE number_products  >  (SELECT avg(number_products) FROM shop)
+SELECT t1.name FROM employee AS t1 JOIN evaluation AS t2 ON t1.Employee_ID  =  t2.Employee_ID GROUP BY t2.Employee_ID ORDER BY count(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT t1.name FROM employee AS t1 JOIN evaluation AS t2 ON t1.Employee_ID  =  t2.Employee_ID ORDER BY t2.bonus DESC LIMIT 1
+SELECT t1.name FROM employee AS t1 JOIN evaluation AS t2 ON t1.Employee_ID  =  t2.Employee_ID ORDER BY t2.bonus DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT name FROM employee WHERE Employee_ID NOT IN (SELECT Employee_ID FROM evaluation)
+SELECT t2.name FROM hiring AS t1 JOIN shop AS t2 ON t1.shop_id  =  t2.shop_id GROUP BY t1.shop_id ORDER BY count(*) DESC LIMIT 1
+SELECT t2.name FROM hiring AS t1 JOIN shop AS t2 ON t1.shop_id  =  t2.shop_id GROUP BY t1.shop_id ORDER BY count(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) ,  t2.name FROM hiring AS t1 JOIN shop AS t2 ON t1.shop_id  =  t2.shop_id GROUP BY t2.name
+SELECT count(*) ,  t2.name FROM hiring AS t1 JOIN shop AS t2 ON t1.shop_id  =  t2.shop_id GROUP BY t2.name
+SELECT * FROM wrong_prediction
+SELECT sum(bonus) FROM evaluation
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT district FROM shop WHERE Number_products  <  3000 INTERSECT SELECT district FROM shop WHERE Number_products  >  10000
+SELECT * FROM wrong_prediction
+SELECT count(DISTINCT LOCATION) FROM shop
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT document_id ,  document_name ,  document_description FROM Documents
+SELECT document_id ,  document_name ,  document_description FROM Documents
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT document_id ,  template_id ,  Document_Description FROM Documents WHERE document_name  =  "Robbin CV"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM Documents AS T1 JOIN Templates AS T2 ON T1.Template_ID  =  T2.Template_ID WHERE T2.Template_Type_Code  =  'PPT'
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT template_id ,  count(*) FROM Documents GROUP BY template_id
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT template_id FROM Templates EXCEPT SELECT template_id FROM Documents
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT template_id ,  version_number ,  template_type_code FROM Templates
+SELECT template_id ,  version_number ,  template_type_code FROM Templates
+SELECT * FROM wrong_prediction
+SELECT DISTINCT template_type_code FROM Templates
+SELECT * FROM wrong_prediction
+SELECT template_id FROM Templates WHERE template_type_code  =  "PP" OR template_type_code  =  "PPT"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT version_number ,  template_type_code FROM Templates WHERE version_number  >  5
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT template_type_code FROM Templates GROUP BY template_type_code ORDER BY count(*) DESC LIMIT 1
+SELECT template_type_code FROM Templates GROUP BY template_type_code ORDER BY count(*) DESC LIMIT 1
+SELECT template_type_code FROM Templates GROUP BY template_type_code HAVING count(*)  <  3
+SELECT template_type_code FROM Templates GROUP BY template_type_code HAVING count(*)  <  3
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T2.document_name FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id  =  T2.template_id WHERE T1.template_type_code  =  "BK"
+SELECT T2.document_name FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id  =  T2.template_id WHERE T1.template_type_code  =  "BK"
+SELECT T1.template_type_code ,  count(*) FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id  =  T2.template_id GROUP BY T1.template_type_code
+SELECT * FROM wrong_prediction
+SELECT T1.template_type_code FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id  =  T2.template_id GROUP BY T1.template_type_code ORDER BY count(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT template_type_code FROM Templates EXCEPT SELECT template_type_code FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id  =  T2.template_id
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT template_type_code FROM Ref_template_types WHERE template_type_description  =  "Book"
+SELECT * FROM wrong_prediction
+SELECT DISTINCT T1.template_type_description FROM Ref_template_types AS T1 JOIN Templates AS T2 ON T1.template_type_code  = T2.template_type_code JOIN Documents AS T3 ON T2.Template_ID  =  T3.template_ID
+SELECT * FROM wrong_prediction
+SELECT T2.template_id FROM Ref_template_types AS T1 JOIN Templates AS T2 ON T1.template_type_code  = T2.template_type_code WHERE T1.template_type_description  =  "Presentation"
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM Paragraphs
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT document_id ,  count(*) FROM Paragraphs GROUP BY document_id ORDER BY document_id
+SELECT * FROM wrong_prediction
+SELECT T1.document_id ,  T2.document_name ,  count(*) FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id  =  T2.document_id GROUP BY T1.document_id
+SELECT T1.document_id ,  T2.document_name ,  count(*) FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id  =  T2.document_id GROUP BY T1.document_id
+SELECT * FROM wrong_prediction
+SELECT document_id FROM Paragraphs GROUP BY document_id HAVING count(*)  >=  2
+SELECT T1.document_id ,  T2.document_name FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id  =  T2.document_id GROUP BY T1.document_id ORDER BY count(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT document_id FROM Paragraphs GROUP BY document_id HAVING count(*) BETWEEN 1 AND 2
+SELECT * FROM wrong_prediction
+SELECT document_id FROM Paragraphs WHERE paragraph_text  =  'Brazil' INTERSECT SELECT document_id FROM Paragraphs WHERE paragraph_text  =  'Ireland'
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Name FROM teacher ORDER BY Age ASC
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Age ,  Hometown FROM teacher
+SELECT * FROM wrong_prediction
+select name from teacher where hometown != "little lever urban district"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Hometown FROM teacher ORDER BY Age ASC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Hometown ,  COUNT(*) FROM teacher GROUP BY Hometown
+SELECT Hometown FROM teacher GROUP BY Hometown ORDER BY COUNT(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT Hometown FROM teacher GROUP BY Hometown HAVING COUNT(*)  >=  2
+SELECT Hometown FROM teacher GROUP BY Hometown HAVING COUNT(*)  >=  2
+SELECT * FROM wrong_prediction
+SELECT T3.Name ,  T2.Course FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID  =  T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID  =  T3.Teacher_ID
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T2.Name FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID  =  T2.Teacher_ID GROUP BY T2.Name HAVING COUNT(*)  >=  2
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT name FROM visitor WHERE Level_of_membership  >  4 ORDER BY Level_of_membership DESC
+SELECT * FROM wrong_prediction
+SELECT name ,  Level_of_membership FROM visitor WHERE Level_of_membership  >  4 ORDER BY age DESC
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Num_of_Staff ,  Open_Year FROM museum WHERE name  =  'Plaza Museum'
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT t2.Museum_ID ,  t1.name FROM museum AS t1 JOIN visit AS t2 ON t1.Museum_ID  =  t2.Museum_ID GROUP BY t2.Museum_ID ORDER BY count(*) DESC LIMIT 1
+SELECT name FROM museum WHERE Museum_ID NOT IN (SELECT museum_id FROM visit)
+SELECT t1.name ,  t1.age FROM visitor AS t1 JOIN visit AS t2 ON t1.id  =  t2.visitor_id ORDER BY t2.num_of_ticket DESC LIMIT 1
+SELECT avg(num_of_ticket) ,  max(num_of_ticket) FROM visit
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM visitor WHERE id NOT IN (SELECT t2.visitor_id FROM museum AS t1 JOIN visit AS t2 ON t1.Museum_ID  =  t2.Museum_ID WHERE t1.open_year  >  2010)
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM players
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT first_name ,  birth_date FROM players WHERE country_code  =  'USA'
+SELECT * FROM wrong_prediction
+SELECT avg(loser_age) ,  avg(winner_age) FROM matches
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT avg(winner_rank) FROM matches
+SELECT min(loser_rank) FROM matches
+SELECT min(loser_rank) FROM matches
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id  =  T2.winner_id WHERE T2.tourney_name  =  'WTA Championships' INTERSECT SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id  =  T2.winner_id WHERE T2.tourney_name  =  'Australian Open'
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT first_name ,  last_name FROM players ORDER BY birth_date
+SELECT first_name ,  last_name FROM players ORDER BY birth_date
+SELECT first_name ,  last_name FROM players WHERE hand  =  'L' ORDER BY birth_date
+SELECT first_name ,  last_name FROM players WHERE hand  =  'L' ORDER BY birth_date
+SELECT * FROM wrong_prediction
+SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id  =  T2.player_id ORDER BY T2.tours DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT winner_name FROM matches WHERE tourney_name  =  'Australian Open' ORDER BY winner_rank_points DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT winner_name ,  loser_name FROM matches ORDER BY minutes DESC LIMIT 1
+SELECT avg(ranking) ,  T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id  =  T2.player_id GROUP BY T1.first_name
+SELECT * FROM wrong_prediction
+SELECT sum(ranking_points) ,  T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id  =  T2.player_id GROUP BY T1.first_name
+SELECT * FROM wrong_prediction
+SELECT count(*) ,  country_code FROM players GROUP BY country_code
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT sum(tours) ,  ranking_date FROM rankings GROUP BY ranking_date
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) ,  YEAR FROM matches GROUP BY YEAR
+SELECT * FROM wrong_prediction
+SELECT DISTINCT winner_name ,  winner_rank FROM matches ORDER BY winner_age LIMIT 3
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.first_name ,  T1.country_code ,  T1.birth_date FROM players AS T1 JOIN matches AS T2 ON T1.player_id  =  T2.winner_id ORDER BY T2.winner_rank_points DESC LIMIT 1
+SELECT count(*) ,  hand FROM players GROUP BY hand
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT name ,  date FROM battle
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.killed ,  T1.injured FROM death AS T1 JOIN ship AS t2 ON T1.caused_by_ship_id  =  T2.id WHERE T2.tonnage  =  't'
+SELECT name ,  RESULT FROM battle WHERE bulgarian_commander != 'Boril'
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(DISTINCT RESULT) FROM battle
+SELECT count(*) FROM battle WHERE id NOT IN ( SELECT lost_in_battle FROM ship WHERE tonnage  =  '225' );
+SELECT * FROM wrong_prediction
+SELECT name ,  RESULT ,  bulgarian_commander FROM battle EXCEPT SELECT T1.name ,  T1.result ,  T1.bulgarian_commander FROM battle AS T1 JOIN ship AS T2 ON T1.id  =  T2.lost_in_battle WHERE T2.location  =  'English Channel'
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM Courses
+SELECT * FROM wrong_prediction
+SELECT course_description FROM Courses WHERE course_name  =  'math'
+SELECT zip_postcode FROM Addresses WHERE city  =  'Port Chelsea'
+SELECT * FROM wrong_prediction
+SELECT T2.department_name ,  T1.department_id FROM Degree_Programs AS T1 JOIN Departments AS T2 ON T1.department_id  =  T2.department_id GROUP BY T1.department_id ORDER BY count(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM Departments AS T1 JOIN Degree_Programs AS T2 ON T1.department_id  =  T2.department_id WHERE T1.department_name  =  'engineer'
+SELECT * FROM wrong_prediction
+SELECT section_name ,  section_description FROM Sections
+SELECT section_name ,  section_description FROM Sections
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.semester_name ,  T1.semester_id FROM Semesters AS T1 JOIN Student_Enrolment AS T2 ON T1.semester_id  =  T2.semester_id GROUP BY T1.semester_id ORDER BY count(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.first_name ,  T1.middle_name ,  T1.last_name ,  T1.student_id FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id  =  T2.student_id GROUP BY T1.student_id HAVING count(*)  =  2
+SELECT T1.first_name ,  T1.middle_name ,  T1.last_name ,  T1.student_id FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id  =  T2.student_id GROUP BY T1.student_id HAVING count(*)  =  2
+SELECT DISTINCT T1.first_name ,  T1.middle_name ,  T1.last_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id  =  T2.student_id JOIN Degree_Programs AS T3 ON T2.degree_program_id  =  T3.degree_program_id WHERE T3.degree_summary_name  =  'Bachelor'
+SELECT * FROM wrong_prediction
+SELECT T1.degree_summary_name FROM Degree_Programs AS T1 JOIN Student_Enrolment AS T2 ON T1.degree_program_id  =  T2.degree_program_id GROUP BY T1.degree_summary_name ORDER BY count(*) DESC LIMIT 1
+SELECT T1.degree_summary_name FROM Degree_Programs AS T1 JOIN Student_Enrolment AS T2 ON T1.degree_program_id  =  T2.degree_program_id GROUP BY T1.degree_summary_name ORDER BY count(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.student_id ,  T1.first_name ,  T1.middle_name ,  T1.last_name ,  count(*) ,  T1.student_id FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id  =  T2.student_id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT semester_name FROM Semesters WHERE semester_id NOT IN( SELECT semester_id FROM Student_Enrolment )
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT  T1.course_name FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.course_id  =  T2.course_id GROUP BY T1.course_name ORDER BY count(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id  =  T2.address_id WHERE T2.state_province_county  =  'NorthCarolina' EXCEPT SELECT DISTINCT T3.last_name FROM Students AS T3 JOIN Student_Enrolment AS T4 ON T3.student_id  =  T4.student_id
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT first_name ,  middle_name ,  last_name FROM Students ORDER BY date_first_registered ASC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT first_name ,  middle_name ,  last_name FROM Students ORDER BY date_left ASC LIMIT 1
+SELECT first_name FROM Students WHERE current_address_id != permanent_address_id
+SELECT * FROM wrong_prediction
+SELECT T1.address_id ,  T1.line_1 ,  T1.line_2 FROM Addresses AS T1 JOIN Students AS T2 ON T1.address_id  =  T2.current_address_id GROUP BY T1.address_id ORDER BY count(*) DESC LIMIT 1
+SELECT T1.address_id ,  T1.line_1 ,  T1.line_2 FROM Addresses AS T1 JOIN Students AS T2 ON T1.address_id  =  T2.current_address_id GROUP BY T1.address_id ORDER BY count(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT transcript_date ,  other_details FROM Transcripts ORDER BY transcript_date ASC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM Transcripts
+SELECT count(*) FROM Transcripts
+SELECT * FROM wrong_prediction
+SELECT transcript_date FROM Transcripts ORDER BY transcript_date DESC LIMIT 1
+SELECT count(*) ,  student_course_id FROM Transcript_Contents GROUP BY student_course_id ORDER BY count(*) DESC LIMIT 1
+SELECT count(*) ,  student_course_id FROM Transcript_Contents GROUP BY student_course_id ORDER BY count(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT other_student_details FROM Students ORDER BY other_student_details DESC
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+select t1.first_name from students as t1 join addresses as t2 on t1.permanent_address_id  =  t2.address_id where t2.country  =  'haiti' or t1.cell_mobile_number  =  '09700166582'
+SELECT * FROM wrong_prediction
+SELECT Title FROM Cartoon ORDER BY title
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT title ,  Directed_by FROM Cartoon ORDER BY Original_air_date
+SELECT Title FROM Cartoon WHERE Directed_by = "Ben Jones" OR Directed_by = "Brandon Vietti";
+SELECT Title FROM Cartoon WHERE Directed_by = "Ben Jones" OR Directed_by = "Brandon Vietti";
+SELECT Country ,  count(*) FROM TV_Channel GROUP BY Country ORDER BY count(*) DESC LIMIT 1;
+SELECT Country ,  count(*) FROM TV_Channel GROUP BY Country ORDER BY count(*) DESC LIMIT 1;
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Package_Option FROM TV_Channel WHERE series_name = "Sky Radio";
+SELECT Package_Option FROM TV_Channel WHERE series_name = "Sky Radio";
+SELECT count(*) FROM TV_Channel WHERE LANGUAGE = "English";
+SELECT count(*) FROM TV_Channel WHERE LANGUAGE = "English";
+SELECT LANGUAGE ,  count(*) FROM TV_Channel GROUP BY LANGUAGE ORDER BY count(*) ASC LIMIT 1;
+SELECT LANGUAGE ,  count(*) FROM TV_Channel GROUP BY LANGUAGE ORDER BY count(*) ASC LIMIT 1;
+SELECT LANGUAGE ,  count(*) FROM TV_Channel GROUP BY LANGUAGE
+SELECT * FROM wrong_prediction
+SELECT T1.series_name FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Channel WHERE T2.Title = "The Rise of the Blue Beetle!";
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T2.Title FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Channel WHERE T1.series_name = "Sky Radio";
+SELECT Episode FROM TV_series ORDER BY rating
+SELECT * FROM wrong_prediction
+SELECT Episode ,  Rating FROM TV_series ORDER BY Rating DESC LIMIT 3;
+SELECT Episode ,  Rating FROM TV_series ORDER BY Rating DESC LIMIT 3;
+SELECT * FROM wrong_prediction
+SELECT max(SHARE) , min(SHARE) FROM TV_series;
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Weekly_Rank FROM TV_series WHERE Episode = "A Love of a Lifetime";
+SELECT * FROM wrong_prediction
+SELECT T1.series_name FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel WHERE T2.Episode = "A Love of a Lifetime";
+SELECT * FROM wrong_prediction
+SELECT T2.Episode FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel WHERE T1.series_name = "Sky Radio";
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+select production_code ,  channel from cartoon order by original_air_date desc limit 1
+select production_code ,  channel from cartoon order by original_air_date desc limit 1
+SELECT package_option ,  series_name FROM TV_Channel WHERE hight_definition_TV  =  "yes"
+SELECT * FROM wrong_prediction
+SELECT T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.Channel WHERE T2.written_by  =  'Todd Casey'
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT country FROM TV_Channel EXCEPT SELECT T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.Channel WHERE T2.written_by  =  'Todd Casey'
+SELECT T1.series_name ,  T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.Channel WHERE T2.directed_by  =  'Michael Chang' INTERSECT SELECT T1.series_name ,  T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.Channel WHERE T2.directed_by  =  'Ben Jones'
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT id FROM tv_channel GROUP BY country HAVING count(*)  >  2
+SELECT id FROM tv_channel GROUP BY country HAVING count(*)  >  2
+SELECT * FROM wrong_prediction
+SELECT id FROM TV_Channel EXCEPT SELECT channel FROM cartoon WHERE directed_by  =  'Ben Jones'
+SELECT package_option FROM TV_Channel WHERE id NOT IN (SELECT channel FROM cartoon WHERE directed_by  =  'Ben Jones')
+SELECT package_option FROM TV_Channel WHERE id NOT IN (SELECT channel FROM cartoon WHERE directed_by  =  'Ben Jones')
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM poker_player
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT avg(Earnings) FROM poker_player
+SELECT * FROM wrong_prediction
+SELECT Money_Rank FROM poker_player ORDER BY Earnings DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID WHERE T2.Earnings  >  300000
+SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID WHERE T2.Earnings  >  300000
+SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID ORDER BY T2.Final_Table_Made
+SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID ORDER BY T2.Final_Table_Made
+SELECT T1.Birth_Date FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID ORDER BY T2.Earnings ASC LIMIT 1
+SELECT T1.Birth_Date FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID ORDER BY T2.Earnings ASC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT T2.Money_Rank FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID ORDER BY T1.Height DESC LIMIT 1
+SELECT avg(T2.Earnings) FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID WHERE T1.Height  >  200
+SELECT avg(T2.Earnings) FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID WHERE T1.Height  >  200
+SELECT * FROM wrong_prediction
+SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID ORDER BY T2.Earnings DESC
+SELECT * FROM wrong_prediction
+SELECT Nationality ,  COUNT(*) FROM people GROUP BY Nationality
+SELECT * FROM wrong_prediction
+SELECT Nationality FROM people GROUP BY Nationality ORDER BY COUNT(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Name ,  Birth_Date FROM people ORDER BY Name ASC
+SELECT Name ,  Birth_Date FROM people ORDER BY Name ASC
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Name FROM people WHERE People_ID NOT IN (SELECT People_ID FROM poker_player)
+SELECT Name FROM people WHERE People_ID NOT IN (SELECT People_ID FROM poker_player)
+SELECT count(DISTINCT Nationality) FROM people
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM area_code_state
+SELECT contestant_number ,  contestant_name FROM contestants ORDER BY contestant_name DESC
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT DISTINCT state ,  created FROM votes
+SELECT * FROM wrong_prediction
+SELECT T1.contestant_number , T1.contestant_name FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number  =  T2.contestant_number GROUP BY T1.contestant_number ORDER BY count(*) ASC LIMIT 1
+SELECT count(*) FROM votes WHERE state  =  'NY' OR state  =  'CA'
+SELECT count(*) FROM contestants WHERE contestant_number NOT IN ( SELECT contestant_number FROM votes )
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T3.area_code FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number  =  T2.contestant_number JOIN area_code_state AS T3 ON T2.state  =  T3.state WHERE T1.contestant_name  =  'Tabatha Gehling' INTERSECT SELECT T3.area_code FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number  =  T2.contestant_number JOIN area_code_state AS T3 ON T2.state  =  T3.state WHERE T1.contestant_name  =  'Kelly Clauss'
+SELECT * FROM wrong_prediction
+SELECT Name FROM country WHERE IndepYear  >  1950
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Continent FROM country WHERE Name  =  "Anguilla"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Region FROM country AS T1 JOIN city AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Name  =  "Kabul"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Population ,  Region FROM country WHERE Name  =  "Angola"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Name FROM country WHERE Continent  =  "Asia" ORDER BY LifeExpectancy LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT sum(Population) ,  max(GNP) FROM country WHERE Continent  =  "Asia"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT avg(LifeExpectancy) FROM country WHERE Continent  =  "Africa" AND GovernmentForm  =  "Republic"
+SELECT * FROM wrong_prediction
+SELECT sum(SurfaceArea) FROM country WHERE Continent  =  "Asia" OR Continent  =  "Europe"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(DISTINCT GovernmentForm) FROM country WHERE Continent  =  "Africa"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode GROUP BY T1.Name ORDER BY COUNT(*) DESC LIMIT 1
+SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode GROUP BY T1.Name ORDER BY COUNT(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT T1.Continent FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode GROUP BY T1.Continent ORDER BY COUNT(*) DESC LIMIT 1
+SELECT COUNT(*) FROM (SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  "English" INTERSECT SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  "Dutch")
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  "English" INTERSECT SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  "French"
+SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  "English" AND T2.IsOfficial  =  "T" INTERSECT SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  "French" AND T2.IsOfficial  =  "T"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT DISTINCT T1.Region FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  "English" OR T2.Language  =  "Dutch"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  "English" AND IsOfficial  =  "T" UNION SELECT * FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  "Dutch" AND IsOfficial  =  "T"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.GovernmentForm  =  "Republic" GROUP BY T2.Language HAVING COUNT(*)  =  1
+SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.GovernmentForm  =  "Republic" GROUP BY T2.Language HAVING COUNT(*)  =  1
+SELECT * FROM wrong_prediction
+SELECT T1.Name ,  T1.Population FROM city AS T1 JOIN countrylanguage AS T2 ON T1.CountryCode  =  T2.CountryCode WHERE T2.Language  =  "English" ORDER BY T1.Population DESC LIMIT 1
+SELECT Name ,  Population ,  LifeExpectancy FROM country WHERE Continent  =  "Asia" ORDER BY SurfaceArea DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.HeadOfState  =  "Beatrix" AND T2.IsOfficial  =  "T"
+SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.HeadOfState  =  "Beatrix" AND T2.IsOfficial  =  "T"
+SELECT count(DISTINCT T2.Language) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE  IndepYear  <  1930 AND T2.IsOfficial  =  "T"
+SELECT count(DISTINCT T2.Language) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE  IndepYear  <  1930 AND T2.IsOfficial  =  "T"
+SELECT Name FROM country WHERE SurfaceArea  >  (SELECT min(SurfaceArea) FROM country WHERE Continent  =  "Europe")
+SELECT Name FROM country WHERE SurfaceArea  >  (SELECT min(SurfaceArea) FROM country WHERE Continent  =  "Europe")
+SELECT * FROM wrong_prediction
+SELECT Name FROM country WHERE Continent  =  "Africa"  AND population  <  (SELECT min(population) FROM country WHERE Continent  =  "Asia")
+SELECT Name FROM country WHERE Continent  =  "Asia"  AND population  >  (SELECT max(population) FROM country WHERE Continent  =  "Africa")
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT DISTINCT CountryCode FROM countrylanguage WHERE LANGUAGE != "English"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT DISTINCT T2.Name FROM country AS T1 JOIN city AS T2 ON T2.CountryCode  =  T1.Code WHERE T1.Continent  =  'Europe' AND T1.Name NOT IN (SELECT T3.Name FROM country AS T3 JOIN countrylanguage AS T4 ON T3.Code  =  T4.CountryCode WHERE T4.IsOfficial  =  'T' AND T4.Language  =  'English')
+select distinct t3.name from country as t1 join countrylanguage as t2 on t1.code  =  t2.countrycode join city as t3 on t1.code  =  t3.countrycode where t2.isofficial  =  't' and t2.language  =  'chinese' and t1.continent  =  "asia"
+SELECT DISTINCT T3.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode JOIN city AS T3 ON T1.Code  =  T3.CountryCode WHERE T2.IsOfficial  =  'T' AND T2.Language  =  'Chinese' AND T1.Continent  =  "Asia"
+SELECT * FROM wrong_prediction
+SELECT Name ,  SurfaceArea ,  IndepYear FROM country ORDER BY Population LIMIT 1
+SELECT Name ,  population ,  HeadOfState FROM country ORDER BY SurfaceArea DESC LIMIT 1
+SELECT Name ,  population ,  HeadOfState FROM country ORDER BY SurfaceArea DESC LIMIT 1
+SELECT COUNT(T2.Language) ,  T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode GROUP BY T1.Name HAVING COUNT(*)  >  2
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT sum(Population) ,  GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg(LifeExpectancy)  >  72
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Name ,  SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5
+SELECT * FROM wrong_prediction
+SELECT Name FROM country ORDER BY Population DESC LIMIT 3
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM country WHERE continent  =  "Asia"
+SELECT * FROM wrong_prediction
+SELECT Name FROM country WHERE continent  =  "Europe" AND Population  =  "80000"
+SELECT * FROM wrong_prediction
+select sum(population) ,  avg(surfacearea) from country where continent  =  "north america" and surfacearea  >  3000
+SELECT * FROM wrong_prediction
+SELECT name FROM city WHERE Population BETWEEN 160000 AND 900000
+select name from city where population between 160000 and 900000
+SELECT * FROM wrong_prediction
+SELECT LANGUAGE FROM countrylanguage GROUP BY LANGUAGE ORDER BY count(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) ,   max(Percentage) FROM countrylanguage WHERE LANGUAGE  =  "Spanish" GROUP BY CountryCode
+SELECT * FROM wrong_prediction
+SELECT CountryCode ,  max(Percentage) FROM countrylanguage WHERE LANGUAGE  =  "Spanish" GROUP BY CountryCode
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM conductor
+SELECT Name FROM conductor ORDER BY Age ASC
+SELECT Name FROM conductor ORDER BY Age ASC
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Record_Company FROM orchestra ORDER BY Year_of_Founded DESC
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT max(SHARE) ,  min(SHARE) FROM performance WHERE TYPE != "Live final"
+SELECT max(SHARE) ,  min(SHARE) FROM performance WHERE TYPE != "Live final"
+SELECT * FROM wrong_prediction
+SELECT count(DISTINCT Nationality) FROM conductor
+SELECT * FROM wrong_prediction
+SELECT Name FROM conductor ORDER BY Year_of_Work DESC
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.Name ,  T2.Orchestra FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID  =  T2.Conductor_ID
+SELECT T1.Name ,  T2.Orchestra FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID  =  T2.Conductor_ID
+SELECT T1.Name FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID  =  T2.Conductor_ID GROUP BY T2.Conductor_ID HAVING COUNT(*)  >  1
+SELECT T1.Name FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID  =  T2.Conductor_ID GROUP BY T2.Conductor_ID HAVING COUNT(*)  >  1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Record_Company FROM orchestra GROUP BY Record_Company ORDER BY COUNT(*) DESC LIMIT 1
+SELECT Record_Company FROM orchestra GROUP BY Record_Company ORDER BY COUNT(*) DESC LIMIT 1
+SELECT Orchestra FROM orchestra WHERE Orchestra_ID NOT IN (SELECT Orchestra_ID FROM performance)
+SELECT Orchestra FROM orchestra WHERE Orchestra_ID NOT IN (SELECT Orchestra_ID FROM performance)
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format  =  "CD" OR Major_Record_Format  =  "DVD"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Year_of_Founded FROM orchestra AS T1 JOIN performance AS T2 ON T1.Orchestra_ID  =  T2.Orchestra_ID GROUP BY T2.Orchestra_ID HAVING COUNT(*)  >  1
+SELECT count(*) FROM Highschooler
+SELECT count(*) FROM Highschooler
+SELECT name ,  grade FROM Highschooler
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT grade FROM Highschooler WHERE name  =  "Kyle"
+SELECT name FROM Highschooler WHERE grade  =  10
+SELECT name FROM Highschooler WHERE grade  =  10
+SELECT * FROM wrong_prediction
+SELECT ID FROM Highschooler WHERE name  =  "Kyle"
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM Highschooler WHERE grade  =  9 OR grade  =  10
+SELECT grade ,  count(*) FROM Highschooler GROUP BY grade
+SELECT * FROM wrong_prediction
+SELECT grade FROM Highschooler GROUP BY grade ORDER BY count(*) DESC LIMIT 1
+SELECT grade FROM Highschooler GROUP BY grade ORDER BY count(*) DESC LIMIT 1
+SELECT grade FROM Highschooler GROUP BY grade HAVING count(*)  >=  4
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T2.name ,  count(*) FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id GROUP BY T1.student_id
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id GROUP BY T1.student_id HAVING count(*)  >=  3
+SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id GROUP BY T1.student_id HAVING count(*)  >=  3
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id WHERE T2.name  =  "Kyle"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT name FROM Highschooler EXCEPT SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT student_id ,  count(*) FROM Likes GROUP BY student_id
+SELECT T2.name ,  count(*) FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id GROUP BY T1.student_id
+SELECT * FROM wrong_prediction
+SELECT T2.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T2.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id GROUP BY T1.student_id HAVING count(*)  >=  2
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT avg(grade) FROM Highschooler WHERE id IN (SELECT T1.student_id FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id)
+SELECT avg(grade) FROM Highschooler WHERE id IN (SELECT T1.student_id FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id)
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT state FROM Owners INTERSECT SELECT state FROM Professionals
+SELECT avg(age) FROM Dogs WHERE dog_id IN ( SELECT dog_id FROM Treatments )
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+select name from dogs where dog_id not in ( select dog_id from treatments group by dog_id having sum(cost_of_treatment)  >  1000 )
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT professional_id ,  role_code ,  email_address FROM Professionals EXCEPT SELECT T1.professional_id ,  T1.role_code ,  T1.email_address FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id
+SELECT T1.owner_id ,  T2.first_name ,  T2.last_name FROM Dogs AS T1 JOIN Owners AS T2 ON T1.owner_id  =  T2.owner_id GROUP BY T1.owner_id ORDER BY count(*) DESC LIMIT 1
+SELECT T1.owner_id ,  T2.first_name ,  T2.last_name FROM Dogs AS T1 JOIN Owners AS T2 ON T1.owner_id  =  T2.owner_id GROUP BY T1.owner_id ORDER BY count(*) DESC LIMIT 1
+SELECT T1.professional_id ,  T1.role_code ,  T1.first_name FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id GROUP BY T1.professional_id HAVING count(*)  >=  2
+SELECT T1.professional_id ,  T1.role_code ,  T1.first_name FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id GROUP BY T1.professional_id HAVING count(*)  >=  2
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.owner_id ,  T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id JOIN Treatments AS T3 ON T2.dog_id  =  T3.dog_id GROUP BY T1.owner_id ORDER BY count(*) DESC LIMIT 1
+SELECT T1.owner_id ,  T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id JOIN Treatments AS T3 ON T2.dog_id  =  T3.dog_id GROUP BY T1.owner_id ORDER BY count(*) DESC LIMIT 1
+SELECT T1.treatment_type_description FROM Treatment_types AS T1 JOIN Treatments AS T2 ON T1.treatment_type_code  =  T2.treatment_type_code GROUP BY T1.treatment_type_code ORDER BY sum(cost_of_treatment) ASC LIMIT 1
+SELECT T1.treatment_type_description FROM Treatment_types AS T1 JOIN Treatments AS T2 ON T1.treatment_type_code  =  T2.treatment_type_code GROUP BY T1.treatment_type_code ORDER BY sum(cost_of_treatment) ASC LIMIT 1
+SELECT T1.owner_id ,  T1.zip_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id JOIN Treatments AS T3 ON T2.dog_id  =  T3.dog_id GROUP BY T1.owner_id ORDER BY sum(T3.cost_of_treatment) DESC LIMIT 1
+SELECT * FROM wrong_prediction
+SELECT T1.professional_id ,  T1.cell_number FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id GROUP BY T1.professional_id HAVING count(*)  >=  2
+SELECT T1.professional_id ,  T1.cell_number FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id GROUP BY T1.professional_id HAVING count(*)  >=  2
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.date_of_treatment ,  T2.first_name FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id  =  T2.professional_id
+SELECT * FROM wrong_prediction
+SELECT T1.cost_of_treatment ,  T2.treatment_type_description FROM Treatments AS T1 JOIN treatment_types AS T2 ON T1.treatment_type_code  =  T2.treatment_type_code
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T1.first_name ,  T1.last_name ,  T2.size_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id
+SELECT T1.first_name ,  T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id
+SELECT * FROM wrong_prediction
+SELECT T1.name ,  T2.date_of_treatment FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id  =  T2.dog_id WHERE T1.breed_code  =  ( SELECT breed_code FROM Dogs GROUP BY breed_code ORDER BY count(*) ASC LIMIT 1 )
+SELECT T1.name ,  T2.date_of_treatment FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id  =  T2.dog_id WHERE T1.breed_code  =  ( SELECT breed_code FROM Dogs GROUP BY breed_code ORDER BY count(*) ASC LIMIT 1 )
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT DISTINCT T1.date_arrived ,  T1.date_departed FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id  =  T2.dog_id
+SELECT DISTINCT T1.date_arrived ,  T1.date_departed FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id  =  T2.dog_id
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT email_address FROM Professionals WHERE state  =  'Hawaii' OR state  =  'Wisconsin'
+SELECT * FROM wrong_prediction
+SELECT date_arrived ,  date_departed FROM Dogs
+SELECT date_arrived ,  date_departed FROM Dogs
+SELECT * FROM wrong_prediction
+SELECT count(DISTINCT dog_id) FROM Treatments
+SELECT * FROM wrong_prediction
+SELECT count(DISTINCT professional_id) FROM Treatments
+SELECT * FROM wrong_prediction
+SELECT role_code ,  street ,  city ,  state FROM professionals WHERE city LIKE '%West%'
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT cost_of_treatment FROM Treatments ORDER BY date_of_treatment DESC LIMIT 1
+SELECT cost_of_treatment FROM Treatments ORDER BY date_of_treatment DESC LIMIT 1
+SELECT count(*) FROM Dogs WHERE dog_id NOT IN ( SELECT dog_id FROM Treatments )
+select count(*) from dogs where dog_id not in ( select dog_id from treatments )
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM Professionals WHERE professional_id NOT IN ( SELECT professional_id FROM Treatments )
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT name ,  age ,  weight FROM Dogs WHERE abandoned_yn  =  1
+SELECT * FROM wrong_prediction
+SELECT avg(age) FROM Dogs
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT email_address ,  cell_number ,  home_phone FROM professionals
+SELECT email_address ,  cell_number ,  home_phone FROM professionals
+SELECT DISTINCT breed_code ,  size_code FROM dogs
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Name FROM singer ORDER BY Net_Worth_Millions ASC
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Name FROM singer WHERE Citizenship != "France"
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT Citizenship ,  COUNT(*) FROM singer GROUP BY Citizenship
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT T2.Title ,  T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID  =  T2.Singer_ID
+SELECT DISTINCT T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID  =  T2.Singer_ID WHERE T2.Sales  >  300000
+SELECT DISTINCT T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID  =  T2.Singer_ID WHERE T2.Sales  >  300000
+SELECT * FROM wrong_prediction
+SELECT T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID  =  T2.Singer_ID GROUP BY T1.Name HAVING COUNT(*)  >  1
+SELECT * FROM wrong_prediction
+SELECT T1.Name ,  sum(T2.Sales) FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID  =  T2.Singer_ID GROUP BY T1.Name
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT count(*) FROM Other_Available_Features
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction
+SELECT * FROM wrong_prediction

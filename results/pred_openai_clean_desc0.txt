@@ -1,0 +1,50 @@
+SELECT COUNT(Singer_ID) FROM singer;
+SELECT COUNT(Singer_ID)  FROM singer;
+SELECT Name, Country, Age FROM singer ORDER BY Age DESC;
+SELECT Name, Country, Age FROM singer ORDER BY Age DESC;
+SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'
+SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'French';
+SELECT s.Name, s.Song_Name FROM singer s WHERE s.Age = (SELECT MIN(Age) FROM singer);
+SELECT s.Name, s.Song_Name, s.Song_release_year FROM singer s WHERE s.Age = (SELECT MIN(Age) FROM singer);
+SELECT DISTINCT Country FROM singer WHERE Age > 20;
+SELECT DISTINCT Country FROM singer WHERE Age > 20;
+SELECT Country, COUNT(Singer_ID) FROM singer GROUP BY Country
+SELECT Country, COUNT(Singer_ID) FROM singer GROUP BY Country;
+SELECT s.Song_Name FROM singer s WHERE s.Age > (SELECT AVG(Age) FROM singer);
+SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer);
+SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000
+SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000
+SELECT MAX(Capacity), AVG(Capacity) FROM stadium
+SELECT AVG(Capacity), MAX(Capacity) FROM stadium;
+SELECT Name, Capacity FROM stadium WHERE Average = (SELECT MAX(Average) FROM stadium);
+SELECT Name, Capacity FROM stadium WHERE Average = (SELECT MAX(Average) FROM stadium);
+SELECT COUNT(*)  FROM concert  WHERE Year = '2014' OR Year = '2015'
+SELECT COUNT(*)  FROM concert  WHERE Year IN ('2014', '2015')
+SELECT stadium.Name, COUNT(concert.concert_ID) FROM stadium JOIN concert ON stadium.Stadium_ID = concert.Stadium_ID GROUP BY stadium.Name;
+SELECT stadium.Name, COUNT(concert.concert_ID) FROM stadium LEFT JOIN concert ON stadium.Stadium_ID = concert.Stadium_ID GROUP BY stadium.Name;
+SELECT stadium.Name, stadium.Capacity FROM stadium WHERE stadium.Stadium_ID IN (     SELECT concert.Stadium_ID     FROM concert     WHERE concert.Year >= '2014'     GROUP BY concert.Stadium_ID     ORDER BY COUNT(concert.concert_ID) DESC     LIMIT 1 );
+SELECT Name, Capacity FROM stadium WHERE Stadium_ID IN (     SELECT Stadium_ID     FROM concert     WHERE Year > '2013'     GROUP BY Stadium_ID     ORDER BY COUNT(*) DESC     LIMIT 1 );
+SELECT Year FROM concert GROUP BY Year ORDER BY COUNT(*) DESC LIMIT 1
+SELECT Year FROM concert GROUP BY Year ORDER BY COUNT(concert_ID) DESC LIMIT 1
+SELECT Name FROM stadium WHERE Stadium_ID NOT IN (SELECT Stadium_ID FROM concert);
+SELECT Name FROM stadium WHERE Stadium_ID NOT IN (     SELECT Stadium_ID     FROM concert );
+SELECT DISTINCT s1.Country FROM singer s1 JOIN singer s2 ON s1.Country = s2.Country WHERE s1.Age > 40 AND s2.Age < 30;
+SELECT Name FROM stadium WHERE Stadium_ID NOT IN (     SELECT Stadium_ID     FROM concert     WHERE Year = '2014' );
+SELECT Name FROM stadium WHERE Stadium_ID NOT IN (     SELECT Stadium_ID     FROM concert     WHERE Year = '2014' );
+SELECT concert.concert_Name, concert.Theme, COUNT(singer_in_concert.Singer_ID) FROM concert JOIN singer_in_concert ON concert.concert_ID = singer_in_concert.concert_ID GROUP BY concert.concert_Name, concert.Theme;
+SELECT concert.concert_Name, concert.Theme, COUNT(singer_in_concert.Singer_ID) FROM concert JOIN singer_in_concert ON concert.concert_ID = singer_in_concert.concert_ID GROUP BY concert.concert_Name, concert.Theme;
+SELECT singer.Name, COUNT(concert.concert_ID) FROM singer JOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID JOIN concert ON singer_in_concert.concert_ID = concert.concert_ID GROUP BY singer.Name;
+SELECT singer.Name, COUNT(singer_in_concert.concert_ID) FROM singer JOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID GROUP BY singer.Name;
+SELECT singer.Name FROM singer JOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID JOIN concert ON singer_in_concert.concert_ID = concert.concert_ID WHERE concert.Year = '2014'
+SELECT DISTINCT singer.Name FROM singer JOIN singer_in_concert ON singer.Singer_ID = singer_in_concert.Singer_ID JOIN concert ON singer_in_concert.concert_ID = concert.concert_ID WHERE concert.Year = '2014';
+SELECT Name, Country FROM singer WHERE Song_Name LIKE '%Hey%';
+SELECT Name, Country FROM singer WHERE Song_Name LIKE '%Hey%';
+SELECT Name, Location FROM stadium WHERE Stadium_ID IN (     SELECT Stadium_ID     FROM concert     WHERE Year = '2014' ) AND Stadium_ID IN (     SELECT Stadium_ID     FROM concert     WHERE Year = '2015' );
+SELECT DISTINCT s.Name, s.Location FROM stadium s JOIN concert c ON s.Stadium_ID = c.Stadium_ID WHERE c.Year = '2014' AND s.Stadium_ID IN (     SELECT c.Stadium_ID     FROM concert c     WHERE c.Year = '2015' );
+SELECT COUNT(*) FROM concert WHERE Stadium_ID = (SELECT Stadium_ID                     FROM stadium                     ORDER BY Capacity DESC                     LIMIT 1);
+SELECT COUNT(*)  FROM concert  WHERE Stadium_ID = (     SELECT Stadium_ID      FROM stadium      ORDER BY Capacity DESC      LIMIT 1 );
+SELECT COUNT(*) FROM Pets WHERE weight > 10
+SELECT COUNT(*) FROM Pets WHERE weight > 10
+SELECT MIN(weight) FROM Pets WHERE PetType = 'dog';
+SELECT MIN(weight) FROM Pets WHERE PetType = 'dog';
+SELECT MAX(weight), PetType FROM Pets GROUP BY PetType
